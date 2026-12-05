@@ -1,0 +1,56 @@
+---
+import ArtworkCard from '../../components/ArtworkCard.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { getCollection } from 'astro:content';
+import { PROJECT_IDENTITY } from '../../consts';
+
+const artworks = (await getCollection('artworks')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const worksWithCover = artworks.filter(({ data }) => data.coverImage || data.coverMedia);
+---
+
+<SiteLayout
+  title="Explore the archive"
+  description={`Explore artwork records in the ${PROJECT_IDENTITY} archive.`}
+>
+  <div class="page-shell">
+    <header class="page-intro">
+      <div>
+        <p class="eyebrow eyebrow--accent">01 / Exploration space</p>
+        <h1 class="display-title">The works <span>so far.</span></h1>
+      </div>
+      <p class="page-intro__note">Each work belongs to its own moment and context. The archive leaves room for those stories to remain specific. Records marked <strong>In progress</strong> are waiting for source materials.</p>
+    </header>
+
+    {worksWithCover.length > 0 && (
+      <section class="explore-gallery" aria-label="Artwork images">
+        <div class="artwork-grid">
+          {worksWithCover.map((artwork, index) => <ArtworkCard artwork={artwork} index={index + 1} />)}
+        </div>
+      </section>
+    )}
+
+    <section aria-label="Artwork index">
+      <ol class="explore-index">
+        {artworks.map((artwork, index) => (
+          <li class="explore-index__entry">
+            <span class="explore-index__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <a class="explore-index__link" href={`/artworks/${artwork.data.slug}/`}>
+              <span class="explore-index__title">{artwork.data.title}</span>
+              <span class="explore-index__meta">
+                {artwork.data.year ?? 'Year not recorded'}
+                {artwork.data.medium && ` · ${artwork.data.medium}`}
+                {artwork.data.dimensions && ` · ${artwork.data.dimensions}`}
+              </span>
+            </a>
+            <div class="explore-index__status">
+              <StatusBadge status={artwork.data.status} />
+              {!artwork.data.coverImage && !artwork.data.coverMedia && <span>No image supplied</span>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {artworks.length === 0 && <p class="detail-pending">No artwork records have been added yet.</p>}
+    </section>
+  </div>
+</SiteLayout>

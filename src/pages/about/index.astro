@@ -1,0 +1,49 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { EXHIBITION_CONTEXT, EXHIBITION_YEAR, PROJECT_IDENTITY } from '../../consts';
+---
+
+<SiteLayout
+  title="About"
+  description={`About ${PROJECT_IDENTITY}, ${EXHIBITION_CONTEXT}, and the exhibition's four conceptual dimensions.`}
+>
+  <div class="page-shell">
+    <header class="page-intro">
+      <div>
+        <p class="eyebrow eyebrow--accent">03 / About</p>
+        <h1 class="display-title">A self, <span>in progress.</span></h1>
+      </div>
+      <p class="page-intro__note"><span lang="th">ความเป็นจริง</span> | On Becoming Jing · {EXHIBITION_CONTEXT} · {EXHIBITION_YEAR}</p>
+    </header>
+
+    <p class="about-lede">An evolving archive of creative works, experiences, interests, experiments, and reflections throughout the artist's twenties.</p>
+
+    <section class="about-copy" aria-labelledby="perspective-heading">
+      <h2 class="eyebrow about-copy__label" id="perspective-heading">A central perspective</h2>
+      <div class="about-copy__body">
+        <p>The exhibition is not simply a portfolio or a collection of finished works. It is a record of becoming, held open to context, change, and more than one reading.</p>
+        <blockquote class="artist-statement">“I am not a finished work. I am a collection of everything I've made, experienced, and become.”</blockquote>
+      </div>
+    </section>
+
+    <section class="about-copy" aria-labelledby="dimensions-heading">
+      <h2 class="eyebrow about-copy__label" id="dimensions-heading">Four dimensions</h2>
+      <div class="about-copy__body">
+        <ol class="dimension-list">
+          <li><span class="dimension-list__number">01</span><strong>Archive of Moments</strong><span>Time & Memory</span></li>
+          <li><span class="dimension-list__number">02</span><strong>Fragments of Identity</strong><span>Self & Identity</span></li>
+          <li><span class="dimension-list__number">03</span><strong>The Process of Becoming</strong><span>Growth & Transformation</span></li>
+          <li><span class="dimension-list__number">04</span><strong>Reality & Reflection</strong><span>Truth & Reflection</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-copy" aria-labelledby="archive-care-heading">
+      <h2 class="eyebrow about-copy__label" id="archive-care-heading">About the archive</h2>
+      <div class="about-copy__body">
+        <p>Works were made at different times and in different contexts. This archive does not assign a theme or relationship where one has not been given. Original descriptions and any future curatorial notes are kept distinct.</p>
+        <p class="footer-line">I am still becoming.</p>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

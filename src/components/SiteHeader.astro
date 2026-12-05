@@ -1,0 +1,29 @@
+---
+import { PROJECT_IDENTITY, PROJECT_NAME_EN, PROJECT_NAME_TH } from '../consts';
+
+const links = [
+  { href: '/explore/', label: 'Explore' },
+  { href: '/archive/', label: 'Archive' },
+  { href: '/about/', label: 'About' },
+];
+const currentPath = Astro.url.pathname;
+const isArtworkPage = currentPath.startsWith('/artworks/');
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label={`${PROJECT_IDENTITY} — exhibition home`}>
+    <span class="wordmark__name" lang="th">{PROJECT_NAME_TH}</span>
+    <span class="wordmark__descriptor" lang="en">{PROJECT_NAME_EN}</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    {links.map((link) => (
+      <a
+        lang="en"
+        href={link.href}
+        aria-current={currentPath === link.href ? 'page' : link.href === '/explore/' && isArtworkPage ? 'location' : undefined}
+      >
+        {link.label}
+      </a>
+    ))}
+  </nav>
+</header>

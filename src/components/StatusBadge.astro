@@ -1,0 +1,13 @@
+---
+interface Props {
+  status: 'incomplete' | 'complete';
+}
+
+const { status } = Astro.props;
+const label = status === 'complete' ? 'Documented' : 'In progress';
+---
+
+<span class={`status-badge status-badge--${status}`}>
+  <span class="status-badge__dot" aria-hidden="true"></span>
+  {label}
+</span>

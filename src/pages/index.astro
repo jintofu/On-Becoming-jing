@@ -1,0 +1,75 @@
+---
+import StatusBadge from '../components/StatusBadge.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { EXHIBITION_CONTEXT, EXHIBITION_YEAR, PROJECT_IDENTITY, PROJECT_NAME_EN, PROJECT_NAME_TH } from '../consts';
+import { getCollection } from 'astro:content';
+
+const artworks = (await getCollection('artworks')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<SiteLayout
+  title={PROJECT_IDENTITY}
+  description="ความเป็นจริง | On Becoming Jing — an evolving personal archive of works, experiences, experiments and reflections across the artist's twenties."
+>
+  <div class="page-shell">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero__main">
+        <div class="hero__overline eyebrow eyebrow--accent">
+          <span>Online personal exhibition</span><span class="separator" aria-hidden="true">/</span><span>{EXHIBITION_YEAR}</span><span class="separator" aria-hidden="true">/</span><span>{EXHIBITION_CONTEXT}</span>
+        </div>
+        <h1 class="display-title project-title" id="home-title">
+          <span class="project-title__thai" lang="th">{PROJECT_NAME_TH}</span>
+          <span class="project-title__english" lang="en">{PROJECT_NAME_EN}</span>
+        </h1>
+        <p class="hero__lede">An Archive of Becoming.</p>
+      </div>
+      <div class="hero__mark" aria-hidden="true">JING<br />20—29</div>
+      <aside class="hero__aside">
+        <span class="eyebrow">A personal archive</span>
+        <p>Works, experiences, experiments and reflections gathered across a decade of becoming.</p>
+        <a class="text-link" href="/explore/">Enter the archive <span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+
+    <section class="statement-band" aria-label="Exhibition statement">
+      <p class="eyebrow">A note to begin</p>
+      <blockquote>Every piece tells a story. Every story becomes <span>a part of me.</span></blockquote>
+    </section>
+
+    <section class="section-block" aria-labelledby="archive-heading">
+      <div class="section-heading-row">
+        <div>
+          <p class="eyebrow">An open archive · {artworks.length} records</p>
+          <h2 class="section-title" id="archive-heading">Works entering the archive</h2>
+        </div>
+        <a class="text-link" href="/explore/">Explore all works <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="home-index">
+        {artworks.map((artwork, index) => (
+          <li class="home-index__entry">
+            <span class="home-index__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <a class="home-index__link" href={`/artworks/${artwork.data.slug}/`}>
+              <span class="home-index__title">{artwork.data.title}</span>
+              <span class="home-index__meta">
+                {artwork.data.year ?? 'Year not recorded'}
+                {artwork.data.medium && ` · ${artwork.data.medium}`}
+              </span>
+            </a>
+            <StatusBadge status={artwork.data.status} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="archive-teaser" aria-labelledby="archive-teaser-title">
+      <div>
+        <p class="eyebrow">Time, memory, return</p>
+        <h2 class="section-title" id="archive-teaser-title">A life, held in moments.</h2>
+      </div>
+      <div class="archive-teaser__copy">
+        <p>Move through the archive by the years that are known. Where a date has not been recorded, the work remains open rather than placed in time.</p>
+        <a class="text-link" href="/archive/">Visit the timeline <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

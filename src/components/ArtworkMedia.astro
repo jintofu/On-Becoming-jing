@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  artwork: CollectionEntry<'artworks'>;
+}
+
+const { artwork } = Astro.props;
+const { coverImage, coverMedia, coverImageAlt, galleryImages, audio, title } = artwork.data;
+const hasMedia = Boolean(coverImage || coverMedia || galleryImages?.length || audio);
+---
+
+{coverImage ? (
+  <figure class="artwork-media">
+    <a class="artwork-media__open" href={coverImage.src} target="_blank" rel="noreferrer" aria-label={`Open full-size image for ${title} in a new tab`}>
+      <Image src={coverImage} alt={coverImageAlt ?? title} class="artwork-media__image" />
+    </a>
+    {coverImageAlt && <figcaption>{coverImageAlt}</figcaption>}
+  </figure>
+) : !hasMedia && (
+  <div class="artwork-media__pending">
+    <span class="eyebrow">Media not supplied</span>
+    <p>No original image or media file is available in the project for this record.</p>
+  </div>
+)}
+
+{!coverImage && coverMedia && (
+  <figure class="artwork-media">
+    <a class="artwork-media__open" href={coverMedia} target="_blank" rel="noreferrer" aria-label={`Open full-size image for ${title} in a new tab`}>
+      <img src={coverMedia} alt={coverImageAlt ?? title} class="artwork-media__image" decoding="async" fetchpriority="high" />
+    </a>
+    {coverImageAlt && <figcaption>{coverImageAlt}</figcaption>}
+  </figure>
+)}
+
+{galleryImages && galleryImages.length > 0 && (
+  <div class="artwork-media__gallery" aria-label={`${title} gallery`}>
+    {galleryImages.map((item, index) => (
+      <figure>
+        <a class="artwork-media__open" href={item.image.src} target="_blank" rel="noreferrer" aria-label={`Open full-size image ${index + 1} for ${title} in a new tab`}>
+          <Image src={item.image} alt={item.alt ?? `${title} — image ${index + 1}`} class="artwork-media__image" />
+        </a>
+        {item.alt && <figcaption>{item.alt}</figcaption>}
+      </figure>
+    ))}
+  </div>
+)}
+
+{audio && (
+  <figure class="audio-recording">
+    {audio.title && <figcaption>{audio.title}</figcaption>}
+    <audio controls preload="none" src={audio.src}>Your browser does not support audio playback.</audio>
+  </figure>
+)}

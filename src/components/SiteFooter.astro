@@ -1,0 +1,12 @@
+---
+import { EXHIBITION_CONTEXT, EXHIBITION_YEAR, PROJECT_IDENTITY, PROJECT_NAME_EN, PROJECT_NAME_TH } from '../consts';
+---
+
+<footer class="site-footer">
+  <a class="footer-signature" href="/" aria-label={`Return to ${PROJECT_IDENTITY} exhibition home`}>
+    <span lang="th">{PROJECT_NAME_TH}</span>
+    <span lang="en">{PROJECT_NAME_EN}</span>
+  </a>
+  <p class="footer-line">{EXHIBITION_CONTEXT} · {EXHIBITION_YEAR}</p>
+  <a class="back-to-top" href="#main-content" lang="en">Back to top ↑</a>
+</footer>
