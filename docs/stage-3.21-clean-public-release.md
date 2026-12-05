@@ -20,7 +20,7 @@ The public release was built as an independent Git repository with a root commit
 
 - Release root commit: `42b482b` — `chore: prepare clean public release`.
 - The release root has **zero parents**, so it does not contain or descend from the original local history.
-- The commit author and committer use `130638297+jintofu@users.noreply.github.com`. The connected account reports login `jintofu`, ID `130638297`; GitHub documents the ID-based noreply format as `ID+USERNAME@users.noreply.github.com` ([GitHub email address reference](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference)).
+- The commit author and committer use `130638297+jintofu@users.noreply.github.com`. The connected account reports login `jintofu`, ID `130638297`; this ID-based noreply format is documented by GitHub ([GitHub email address reference](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference)).
 - The final release history contains the initial root commit and documentation commits. Every commit's author and committer identity fields were checked; the initial commit is parentless.
 - `gh auth status` is unavailable because GitHub CLI is not installed. The connected GitHub integration reports the authenticated account `jintofu`.
 
