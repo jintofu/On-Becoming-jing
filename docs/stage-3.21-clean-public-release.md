@@ -2,7 +2,7 @@
 
 **Project:** ความเป็นจริง (Jing) | On Becoming (20s)
 **Audit date:** 2026-12-05
-**Result:** Clean release history prepared and verified locally. Push was stopped because the target repository already exists with different contents; no remote data was changed.
+**Result:** Clean release history prepared and verified locally. The existing repository's `main` was preserved. Push transferred no data because Git CLI credentials are unavailable in this execution environment.
 
 ## 1. Original Repository Preservation
 
@@ -21,16 +21,16 @@ The public release was built as an independent Git repository with a root commit
 - Release root commit: `42b482b` — `chore: prepare clean public release`.
 - The release root has **zero parents**, so it does not contain or descend from the original local history.
 - The commit author and committer use `130638297+jintofu@users.noreply.github.com`. The connected account reports login `jintofu`, ID `130638297`; GitHub documents the ID-based noreply format as `ID+USERNAME@users.noreply.github.com` ([GitHub email address reference](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference)).
-- The release history contains the initial root commit followed by this documentation commit. Both commits' author and committer identity fields were checked.
+- The final release history contains the initial root commit and documentation commits. Every commit's author and committer identity fields were checked; the initial commit is parentless.
 - `gh auth status` is unavailable because GitHub CLI is not installed. The connected GitHub integration reports the authenticated account `jintofu`.
 
 ## 3. File Inventory and Publication Classification
 
-The curated snapshot contains **118 project files** before this report. All were copied from the working tree based on `git ls-files -co --exclude-standard` and reviewed before staging. Owner authorization covers all project files subject to license terms.
+The curated snapshot contains **118 project files** before this report, or **119 files** including this report. All were copied from the working tree based on `git ls-files -co --exclude-standard` and reviewed before staging. Owner authorization covers all project files subject to license terms.
 
 | Classification | Count | Decision |
 |---|---:|---|
-| INCLUDE | 118 | All current tracked and non-ignored project candidate files, including code, artwork/media, fonts, references, documentation, and required licenses. |
+| INCLUDE | 119 | All current tracked and non-ignored project candidate files, including code, artwork/media, fonts, references, documentation, required licenses, and this audit report. |
 | EXCLUDE | 1 policy path | `Element/SukhumvitSet.ttc`; it is absent from the working tree and does not appear in the release tree. |
 | REVIEW | 0 | The owner authorized the previously reviewed project files; font redistribution notices are present. |
 
@@ -38,7 +38,7 @@ The required `.gitignore` exclusions were not copied into the snapshot: `node_mo
 
 Release-tree checks:
 
-- 118 files in the initial release commit.
+- 118 files in the initial release commit and 119 files in the final release tree after adding this report.
 - No `.ttc`, `SukhumvitSet.ttc`, `.env`, credential/private-key filename, dependency directory, generated build output, or `.DS_Store` path.
 - Required Kanit and LINE Seed web font files, artwork media, root README/LICENSE, project configuration, and documentation are present.
 
@@ -53,7 +53,7 @@ Release-tree checks:
 
 ## 5. Security Audit
 
-Scanned all **118** candidate files as text where readable. The following pattern checks returned zero matches: personal email addresses, Thai mobile numbers, 13-digit Thai ID-like strings, private-key headers, common API/token key formats, and credential assignments. Candidate path checks also returned zero secret/credential filenames and zero excluded build/dependency/TTC paths.
+Scanned all **119** final release files as text where readable. Pattern checks found no private email address, Thai mobile number, 13-digit Thai ID-like string, private-key header, common API/token key, or credential assignment. The only email-shaped text is the approved GitHub noreply identity recorded above. Candidate path checks also returned zero secret/credential filenames and zero excluded build/dependency/TTC paths.
 
 This is a pattern-based audit, not a guarantee against every possible sensitive value. No actual personal email address was included in this report. The old local Git history, which contains non-noreply author metadata, is not part of the release repository.
 
@@ -70,9 +70,9 @@ This is a pattern-based audit, not a guarantee against every possible sensitive 
 
 ## 7. Existing GitHub Repository and Publication Gate
 
-The authenticated browser is on the public repository [`jintofu/On-Becoming-jing`](https://github.com/jintofu/On-Becoming-jing). Its `main` branch currently has a single `Initial commit` (`a38d80f5ab4123e5587e03387dd4f073b472e3d1`) and the repository page shows only `README.md`. GitHub repository names are case-insensitive, so this is the requested `on-becoming-jing` name.
+The authenticated browser is on the public repository [`jintofu/On-Becoming-jing`](https://github.com/jintofu/On-Becoming-jing). Its `main` branch currently has a single `Initial commit` (`a38d80f5ab4123e5587e03387dd4f073b472e3d1`) and the repository page shows only `README.md`. `git ls-remote --heads origin` also showed only `main`; there was no remote `public-release` branch. GitHub repository names are case-insensitive, so this is the requested `on-becoming-jing` name.
 
-The existing repository has content that differs from the prepared release. No commit, branch, file, or remote in that repository was changed. No push was attempted. The clean release branch is retained as a separate local history; the owner must decide whether to add a new `public-release` branch to this existing repository or choose another repository name/destination.
+The existing repository has content that differs from the prepared release. No commit, branch, or file in that repository was changed. `git ls-remote --heads origin` showed only `main`, so the intended `public-release` destination branch was absent. A non-force push was attempted only to create that new branch, but Git stopped before sending data with `could not read Username for 'https://github.com': Device not configured`. The remote still has only `main`; the clean `public-release` branch is retained locally and ready for the same non-force push after Git CLI authentication is configured.
 
 ## 8. Files Changed and Remaining Steps
 
@@ -85,8 +85,8 @@ Release-preparation changes in the source working tree:
 
 Not completed:
 
-1. No Public Repository was created; the target name is already in use by the existing public repository.
-2. No release branch was pushed to avoid changing an existing repository with different contents.
+1. No new Public Repository was created; the intended public repository already exists.
+2. No release branch was pushed because Git CLI authentication is unavailable; `main` was not changed.
 3. No Cloudflare Pages deployment was attempted.
 
-**Next decision:** confirm whether the clean `public-release` branch should be pushed as a new branch to `jintofu/On-Becoming-jing` while preserving its `main`, or provide an approved alternative repository name/destination. Do not force-push or replace the existing branch.
+**Next step:** complete Git CLI authentication through an approved GitHub CLI or credential-manager flow, then retry the non-force push of `public-release` only. Preserve the existing `main`; do not force-push or replace it.
