@@ -1,4 +1,4 @@
-# ความเป็นจริง (Jing) | On Becoming (20s)
+# ความเป็นจริง | On Becoming jing
 
 An online personal exhibition and evolving archive documenting the artist's works, experiences, interests, experiments, and reflections throughout their twenties.
 
