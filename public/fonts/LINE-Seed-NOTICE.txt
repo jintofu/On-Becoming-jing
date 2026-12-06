@@ -1,0 +1,8 @@
+LINE Seed Sans TH
+
+Copyright notice: © LY Corporation
+License: SIL Open Font License, Version 1.1
+License text: OFL-1.1.txt
+
+LINE Seed licensing source: https://seed.line.me/index_th.html
+Font copyright and license metadata were checked in the official font package. The complete license text is provided in OFL-1.1.txt.

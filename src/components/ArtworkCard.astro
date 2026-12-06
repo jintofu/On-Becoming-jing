@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  artwork: CollectionEntry<'artworks'>;
+  index?: number;
+}
+
+const { artwork, index } = Astro.props;
+const { title, slug, year, medium, dimensions, coverImage, coverMedia, coverImageAlt, status } = artwork.data;
+const hasConfirmedDetails = Boolean(year || medium || dimensions);
+const hasArtworkMaterial = Boolean(artwork.body?.trim() || artwork.data.originalDescription || artwork.data.originalText || coverImage || coverMedia || artwork.data.galleryImages?.length || artwork.data.audio);
+---
+
+<article class="artwork-card">
+  <a class="artwork-card__link" href={`/artworks/${slug}/`}>
+    {coverImage || coverMedia ? (
+      <div class="artwork-card__image-wrap">
+        {coverImage ? <Image src={coverImage} alt={coverImageAlt ?? title} class="artwork-card__image" /> : <img src={coverMedia} alt={coverImageAlt ?? title} class="artwork-card__image" loading="lazy" decoding="async" />}
+      </div>
+    ) : (
+      <div class="artwork-card__record" aria-label="Artwork image not supplied">
+        <span class="artwork-card__record-index">{index ? String(index).padStart(2, '0') : '—'}</span>
+        <span class="artwork-card__record-rule" aria-hidden="true"></span>
+        <span class="artwork-card__record-label">Original media not supplied</span>
+      </div>
+    )}
+    <div class="artwork-card__meta">
+      <div class="artwork-card__heading-row">
+        <h3>{title}</h3>
+        <span class="artwork-card__arrow" aria-hidden="true">↗</span>
+      </div>
+      <div class="artwork-card__details">
+        <span class="artwork-card__facts">
+          {year ? <span>{year}</span> : <span>Year not recorded</span>}
+          {medium && <span>{medium}</span>}
+          {dimensions && <span>{dimensions}</span>}
+          {!hasConfirmedDetails && <span>Artwork details pending</span>}
+        </span>
+        <StatusBadge status={status} />
+      </div>
+      {!hasArtworkMaterial && <p class="artwork-card__availability">Description and artwork media not supplied</p>}
+    </div>
+  </a>
+</article>

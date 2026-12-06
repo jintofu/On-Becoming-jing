@@ -1,0 +1,15 @@
+---
+import { EXHIBITION_YEAR, PROJECT_CREATOR, PROJECT_DESCRIPTOR, PROJECT_IDENTITY, PROJECT_NAME_EN, PROJECT_NAME_TH, PROJECT_SIGNATURE } from '../consts';
+---
+
+<footer class="site-footer">
+  <a class="footer-signature" href="/" aria-label={`Return to ${PROJECT_IDENTITY} exhibition home`}>
+    <span lang="th">{PROJECT_NAME_TH}</span>
+    <span lang="en">{PROJECT_NAME_EN}</span>
+  </a>
+  <div class="footer-identity">
+    <p class="footer-line">{PROJECT_SIGNATURE}</p>
+    <p class="footer-context">{PROJECT_DESCRIPTOR} · {EXHIBITION_YEAR} · Creator: {PROJECT_CREATOR}</p>
+  </div>
+  <a class="back-to-top" href="#main-content" lang="en">Back to top ↑</a>
+</footer>

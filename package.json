@@ -1,7 +1,11 @@
 {
   "name": "jing-interactive-exhibition",
+  "description": "ความเป็นจริง — On Becoming Jing | AN ONLINE PERSONAL EXHIBITION · 20s YEARS OLD",
   "type": "module",
   "version": "0.0.1",
+  "engines": {
+    "node": "26.13.1"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

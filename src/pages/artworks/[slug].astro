@@ -1,0 +1,129 @@
+---
+import ArtworkMedia from '../../components/ArtworkMedia.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { PROJECT_IDENTITY } from '../../consts';
+
+export async function getStaticPaths() {
+  const artworks = await getCollection('artworks');
+  return artworks.map((artwork) => ({
+    params: { slug: artwork.data.slug },
+    props: { artwork },
+  }));
+}
+
+interface Props {
+  artwork: CollectionEntry<'artworks'>;
+}
+
+const { artwork } = Astro.props;
+const { Content } = await render(artwork);
+const hasBody = Boolean(artwork.body?.trim());
+const { title, year, medium, dimensions, originalDescription, originalConcept, originalCaption, translatedConcept, translatedCaption, originalText, originalLanguage, credits, curatorialNote, status, documentation, galleryImages, audio } = artwork.data;
+const hasOriginalContent = Boolean(originalDescription || originalConcept || originalCaption || originalText || hasBody);
+const missingDetails = [
+  !year && 'Year',
+  !medium && 'Medium / technique',
+  !dimensions && 'Dimensions',
+  !hasOriginalContent && 'Original description or text',
+  !artwork.data.coverImage && !artwork.data.coverMedia && !galleryImages?.length && !audio && 'Artwork media',
+].filter(Boolean);
+---
+
+<SiteLayout title={title} description={`${title}${year ? ` · ${year}` : ''} — artwork record from ${PROJECT_IDENTITY}.`}>
+  <article class="page-shell">
+    <div class="detail-topline">
+      <span class="eyebrow eyebrow--accent">Artwork record</span>
+      <StatusBadge status={status} />
+    </div>
+    <h1 class="detail-heading">{title}</h1>
+    <div class="detail-meta" aria-label="Artwork metadata">
+      {year && <span>{year}</span>}
+      {medium && <span>{medium}</span>}
+      {dimensions && <span>{dimensions}</span>}
+      {originalLanguage && <span>Original language: {originalLanguage}</span>}
+      {!year && <span>Year not recorded</span>}
+      {!medium && <span>Medium not recorded</span>}
+      {!dimensions && <span>Dimensions not recorded</span>}
+    </div>
+
+    <div class="detail-content">
+      <div>
+        <ArtworkMedia artwork={artwork} />
+        {hasBody && (
+          <section class="detail-copy" aria-labelledby="original-content-heading" style="margin-top: 2rem">
+            <h2 id="original-content-heading">Original artwork text</h2>
+            <Content />
+          </section>
+        )}
+      </div>
+      <div class="detail-copy">
+        {originalDescription && (
+          <section aria-labelledby="description-heading">
+            <h2 id="description-heading">Original description</h2>
+            <p lang={originalLanguage === 'Thai' ? 'th' : 'en'}>{originalDescription}</p>
+          </section>
+        )}
+        {originalConcept && (
+          <section aria-labelledby="concept-heading">
+            <h2 id="concept-heading">Original concept{originalLanguage ? ` (${originalLanguage})` : ''}</h2>
+            <p lang={originalLanguage === 'Thai' ? 'th' : undefined}>{originalConcept}</p>
+            {translatedConcept && <div class="translation-block"><h3>English translation</h3><p lang="en">{translatedConcept}</p></div>}
+          </section>
+        )}
+        {originalCaption && (
+          <section aria-labelledby="caption-heading">
+            <h2 id="caption-heading">Original caption{originalLanguage ? ` (${originalLanguage})` : ''}</h2>
+            <p lang={originalLanguage === 'Thai' ? 'th' : undefined}>{originalCaption}</p>
+            {translatedCaption && <div class="translation-block"><h3>English translation</h3><p lang="en">{translatedCaption}</p></div>}
+          </section>
+        )}
+        {originalText && (
+          <section aria-labelledby="text-heading">
+            <h2 id="text-heading">Original text</h2>
+            <p>{originalText}</p>
+          </section>
+        )}
+        {credits && (
+          <section aria-labelledby="credits-heading">
+            <h2 id="credits-heading">Credits</h2>
+            <p>{credits}</p>
+          </section>
+        )}
+        {curatorialNote && (
+          <section aria-labelledby="curatorial-note-heading">
+            <h2 id="curatorial-note-heading">Curatorial note</h2>
+            <p class="curatorial-note">{curatorialNote}</p>
+          </section>
+        )}
+        {!hasOriginalContent && (
+          <section class="detail-pending" aria-labelledby="pending-heading">
+            <h2 id="pending-heading">Original description / concept</h2>
+            <p>No original description or concept text is available in the project for this record.</p>
+          </section>
+        )}
+        {documentation && documentation.length > 0 && (
+          <section aria-labelledby="documentation-heading">
+            <h2 id="documentation-heading">Related documentation</h2>
+            <ul class="detail-documentation">
+              {documentation.map((item) => <li><a href={item.href}>{item.title}<span aria-hidden="true"> ↗</span></a></li>)}
+            </ul>
+          </section>
+        )}
+        {missingDetails.length > 0 && (
+          <section class="detail-missing" aria-labelledby="missing-heading">
+            <h2 id="missing-heading">Information not available in project</h2>
+            <ul>{missingDetails.map((item) => <li>{item}</li>)}</ul>
+          </section>
+        )}
+      </div>
+    </div>
+
+    <nav class="detail-return" aria-label="Artwork navigation">
+      <a class="text-link" href="/explore/">← Back to Explore</a>
+      <a class="text-link" href="/archive/">Browse the Archive <span aria-hidden="true">↗</span></a>
+    </nav>
+  </article>
+</SiteLayout>

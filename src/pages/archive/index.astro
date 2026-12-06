@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { getCollection } from 'astro:content';
+import { PROJECT_IDENTITY } from '../../consts';
+
+const artworks = await getCollection('artworks');
+const years = [...new Set(artworks.flatMap(({ data }) => data.year ? [data.year] : []))].sort((a, b) => a - b);
+const entriesByYear = years.map((year) => ({
+  year,
+  entries: artworks.filter((artwork) => artwork.data.year === year).sort((a, b) => a.data.title.localeCompare(b.data.title)),
+}));
+const undated = artworks.filter((artwork) => !artwork.data.year).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<SiteLayout
+  title="Archive & timeline"
+  description={`A timeline of artwork records with dates present in the ${PROJECT_IDENTITY} archive.`}
+>
+  <div class="page-shell">
+    <header class="page-intro">
+      <div>
+        <p class="eyebrow eyebrow--accent">02 / Archive & reflection</p>
+        <h1 class="display-title">Time leaves <span>traces.</span></h1>
+      </div>
+      <p class="page-intro__note">A chronology of dates recorded with the works. Entries without a verified year are kept together without an assigned place in time.</p>
+    </header>
+
+    <div class="archive-list">
+      {entriesByYear.map(({ year, entries }) => (
+        <section class="archive-year" aria-labelledby={`year-${year}`}>
+          <h2 class="archive-year__title" id={`year-${year}`}>{year}</h2>
+          <div class="archive-year__items">
+            {entries.map((artwork) => (
+              <a class="archive-entry" href={`/artworks/${artwork.data.slug}/`}>
+                <h3>{artwork.data.title}</h3>
+                <span class="archive-entry__meta"><StatusBadge status={artwork.data.status} /></span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {undated.length > 0 && (
+        <section class="archive-year" aria-labelledby="year-unrecorded">
+          <h2 class="archive-year__title" id="year-unrecorded">Undated</h2>
+          <div class="archive-year__items">
+            <p class="eyebrow">Year not recorded</p>
+            {undated.map((artwork) => (
+              <a class="archive-entry" href={`/artworks/${artwork.data.slug}/`}>
+                <h3>{artwork.data.title}</h3>
+                <span class="archive-entry__meta"><StatusBadge status={artwork.data.status} /></span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      {artworks.length === 0 && <p class="detail-pending">The archive is ready for its first artwork record.</p>}
+    </div>
+  </div>
+</SiteLayout>

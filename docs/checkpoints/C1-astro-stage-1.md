@@ -1,8 +1,8 @@
 # Checkpoint C1 — Astro Migration Stage 1
 
-วันที่บันทึก: 2026-12-01  
-สถานะ: รออนุมัติก่อนสร้าง commit  
-Branch: `chore/astro-7-migration`  
+วันที่บันทึก: 2026-12-01<br>
+สถานะ: รออนุมัติก่อนสร้าง commit<br>
+Branch: `chore/astro-7-migration`<br>
 Baseline: `a55fe1730e92e3a7cfdeb72533ac098e96b103fb` บน `master`
 
 ## ขอบเขต

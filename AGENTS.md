@@ -1,18 +1,20 @@
 # AGENTS.md
-# JING Interactive Exhibition
+# ความเป็นจริง | On Becoming Jing
 
 ## 1. Project Identity
 
-Project Name: JING Interactive Exhibition
-Exhibition Title: ความเป็นจริง (Jing)
-Subtitle: On Becoming (20s)
+Project Name: ความเป็นจริง | On Becoming Jing
+Official Thai Title: ความเป็นจริง
+Official English Title: On Becoming Jing
+Descriptor: AN ONLINE PERSONAL EXHIBITION · 20s YEARS OLD
 Year: 2026
 Category: Online Personal Exhibition
 Signature: An Archive of Becoming.
+Creator: Jing
 
 ### Project Overview
 
-JING is an online personal exhibition and digital archive documenting the artist's creative works, experiences, interests, experiments, and reflections throughout their twenties.
+On Becoming Jing is an online personal exhibition and digital archive documenting the artist's creative works, experiences, interests, experiments, and reflections throughout their twenties.
 
 The exhibition is not simply a portfolio or collection of finished works. It is an evolving archive of personal experiences and creative development.
 
