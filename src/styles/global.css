@@ -15,19 +15,31 @@
 @font-face { font-family: 'Jing Dual Sans'; src: url('/fonts/Kanit-Black.ttf') format('truetype'); font-style: normal; font-weight: 900; font-display: swap; unicode-range: U+0E00-0E7F; }
 :root {
   color-scheme: light;
-  --coral: #EF4355;
-  --yellow: #F9D83F;
-  --blue: #568CC9;
-  --cyan: #7DD0DB;
-  --paper: #F9F9F9;
-  --paper-raised: #fff;
-  --paper-muted: #f0f0ed;
-  --ink: #202020;
+  --color-primary-coral: #ef4355;
+  --color-primary-yellow: #f9d83f;
+  --color-primary-blue: #568cc9;
+  --color-primary-cyan: #7dd0db;
+  --color-secondary-paper: #f9f9f9;
+  --color-secondary-ink: #202020;
+  --color-secondary-stone: #e0ddd6;
+
+  /* Semantic tokens keep the palette centralized; derived text tones preserve readable contrast. */
+  --coral: var(--color-primary-coral);
+  --yellow: var(--color-primary-yellow);
+  --blue: var(--color-primary-blue);
+  --cyan: var(--color-primary-cyan);
+  --paper: var(--color-secondary-paper);
+  --paper-raised: var(--color-secondary-paper);
+  --paper-muted: var(--color-secondary-stone);
+  --ink: var(--color-secondary-ink);
   --ink-soft: #414141;
+  --ink-soft: color-mix(in srgb, var(--ink) 82%, var(--paper));
   --muted: #666;
-  --rule: #c9c9c6;
+  --muted: color-mix(in srgb, var(--ink) 65%, var(--paper));
+  --rule: var(--color-secondary-stone);
   --accent: var(--coral);
   --accent-strong: #b92235;
+  --accent-strong: color-mix(in srgb, var(--coral) 75%, var(--ink));
   /* One Unicode-ranged family routes Thai glyphs to Kanit and Latin glyphs to LINE Seed. */
   --font-thai: 'Jing Dual Sans', Thonburi, sans-serif;
   --font-english: 'Jing Dual Sans', 'Avenir Next', system-ui, sans-serif;
@@ -148,7 +160,7 @@ main { min-height: 70vh; } .page-shell { padding-block: clamp(3.5rem, 8vw, 8rem)
 .status-badge--complete .status-badge__dot { background: var(--blue); }
 .archive-teaser { display: grid; grid-template-columns: minmax(0,.85fr) minmax(16rem,1fr); gap: clamp(2rem,8vw,8rem); padding: clamp(2rem,5vw,5rem); background: var(--ink); color: var(--paper); }
 .archive-teaser .eyebrow { color: var(--cyan); } .archive-teaser .section-title { max-width: 9ch; }
-.archive-teaser__copy { max-width: 32rem; color: #e2e2df; }
+.archive-teaser__copy { max-width: 32rem; color: var(--paper); }
 .archive-teaser .text-link { margin-top: .7rem; color: var(--yellow); }
 .page-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(14rem,.45fr); align-items: end; gap: 2rem; margin-bottom: clamp(3rem,6vw,6rem); }
 .page-intro .display-title { margin-bottom: 0; } .page-intro__note { max-width: 28rem; margin: 0 0 .35rem; color: var(--muted); }
