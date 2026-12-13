@@ -1,8 +1,8 @@
 # ความเป็นจริง | On Becoming Jing
 
-**AN ONLINE PERSONAL EXHIBITION · 20s YEARS OLD**  
-*An Archive of Becoming.*  
-Creator: Jing
+**AN ONLINE PERSONAL EXHIBITION · IN MY 20s LIFE · 2026**  
+*Archive of Becoming.*  
+Creator: Thanabordee kangbunreung
 
 An evolving archive documenting the artist's works, experiences, interests, experiments, and reflections throughout their twenties.
 
@@ -14,10 +14,10 @@ This project presents a personal exhibition and digital archive. It is intended 
 
 **Thai title:** ความเป็นจริง<br>
 **English title:** On Becoming Jing<br>
-**Descriptor:** AN ONLINE PERSONAL EXHIBITION · 20s YEARS OLD<br>
+**Descriptor:** AN ONLINE PERSONAL EXHIBITION · IN MY 20s LIFE · 2026<br>
 **Year:** 2026<br>
-**Signature:** An Archive of Becoming.
-**Creator:** Jing
+**Signature:** Archive of Becoming.
+**Creator:** Thanabordee kangbunreung
 
 The exhibition begins from the artist's stated perspective: “I am not a finished work. I am a collection of everything I've made, experienced, and become.” Artwork records retain available original descriptions and confirmed metadata; unavailable information is identified as unrecorded.
 
@@ -38,9 +38,9 @@ The current collection contains five records:
 
 - **LadyBird (LBX1)** — 2020
 - **Short Story and Long Behind** — 2023
-- **I've Nothing to Say in Your Dialogue** — year not recorded
-- **In My Solitude** — year not recorded
-- **Walking Image** — year not recorded
+- **I've Nothing to Say in Your Dialogue** — 2021
+- **In My Solitude** — 2022
+- **Walking Image** — 2019
 
 Only the years shown above are confirmed in the current project records. Medium, dimensions, descriptions, and media are shown only where source material provides them.
 
